@@ -65,3 +65,12 @@ drives the post-check explanation.
 - ✅ data-driven (per-module JSON), module selector + variant nav, POS-hint scaffold, scored check
   with per-blank explanation, public/private content split + encrypted pack.
 - Next: persistence (progress per item), the examiner-rubric layer (retteark/testerark), Android packaging.
+
+## License
+
+- **Code** — MIT (see `LICENSE`).
+- **Sample learning content** (clean-room exercise items + example text) — CC BY 4.0 (see `LICENSE-CONTENT.txt`).
+- **Official Prøve i Dansk / Danskuddannelse exam materials** are third-party copyrighted, are NOT in this
+  repo, and load only from a separate password-protected pack — unaffected by the above.
+
+© 2026 Eugene Ostapets

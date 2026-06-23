@@ -41,7 +41,7 @@ compose.desktop {
             packageName = "Dansk"
             packageVersion = "1.0.0"
             description = "DU2 Danish reading trainer"
-            vendor = "eostapets"
+            vendor = "Eugene Ostapets"
             macOS {
                 bundleID = "com.eostapets.dansk"
             }

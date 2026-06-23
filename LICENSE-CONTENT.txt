@@ -1,0 +1,19 @@
+Content License — sample learning material
+
+The clean-room SAMPLE exercise content authored for this project — the Danish
+practice items under src/main/resources/items_*.json and the example text in
+docs/ — is licensed under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0).
+
+    Copyright (c) 2026 Eugene Ostapets
+    License summary: https://creativecommons.org/licenses/by/4.0/
+    Full legal code:  https://creativecommons.org/licenses/by/4.0/legalcode
+
+You are free to share and adapt this content for any purpose, provided you give
+appropriate credit to Eugene Ostapets, link to the license, and indicate if
+changes were made.
+
+NOT covered by this license: official Prøve i Dansk / Danskuddannelse exam
+materials. Those are copyrighted by their respective rights holders, are NOT
+included in this repository, and are loaded only from a separately distributed,
+password-protected pack. Their copyright is unaffected by the licenses here.
