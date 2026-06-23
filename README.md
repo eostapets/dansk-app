@@ -32,12 +32,18 @@ The official Prøve i Dansk materials are **copyrighted**, so they are **not** i
 - **Real exam items (private):** kept out of the repo under `content-private/` (gitignored) and
   shipped only as an **encrypted pack**, with the password shared privately (family).
 
-At startup the app looks for external content and, if found, it **supersedes** the samples:
+At startup the bundled samples are the **base**, and external content is **merged on top** —
+it extends the set and overrides same-`id` items. **Drop another `.pack` to grow the base; no
+rebuild of existing packs.** Sources loaded (all that exist):
 
-| `DANSK_CONTENT` (or `~/.dansk-app/content[.pack]`) | how it loads |
+| source | how it loads |
 |---|---|
-| a **directory** of `*.json` | loaded as-is (local dev convenience) |
-| a **`.pack`** file | AES-256-GCM, password from `DANSK_KEY` env or `~/.dansk-app/key` |
+| `DANSK_CONTENT` env | a **directory** of `*.json`, or a single **`.pack`** |
+| `~/.dansk-app/content/` | conventional directory of `*.json` |
+| **every** `~/.dansk-app/*.pack` | AES-256-GCM, key from `DANSK_KEY` env or `~/.dansk-app/key` |
+
+Precedence: bundled → env → `content/` → packs (alphabetical); later wins on `id` collision. A
+source that is missing or fails to decrypt is skipped — the rest still load.
 
 Build a pack from the private items:
 

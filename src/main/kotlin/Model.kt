@@ -59,10 +59,14 @@ object ItemLoader {
         "items_2_strike", "items_2_match", "items_2_dialogue",
     )
 
-    /** Real exam content (copyrighted → never in the repo) supersedes the samples when an
-     *  external content source is present; otherwise the app runs on the bundled samples. */
-    fun load(): List<Item> =
-        (loadExternal() ?: loadBundled()).sortedWith(compareBy({ it.module }, { it.id }))
+    /** Bundled SAMPLE items are the base; external packs/dirs EXTEND and OVERRIDE them by id.
+     *  Drop a new .pack into ~/.dansk-app/ to grow the set — no rebuild of existing packs. */
+    fun load(): List<Item> {
+        val byId = LinkedHashMap<String, Item>()
+        loadBundled().forEach { byId[it.id] = it }
+        loadExternal().forEach { byId[it.id] = it }   // external wins on id collision; packs accumulate
+        return byId.values.sortedWith(compareBy({ it.module }, { it.id }))
+    }
 
     private fun loadBundled(): List<Item> = bundled.flatMap { name ->
         val stream = javaClass.getResourceAsStream("/$name.json") ?: return@flatMap emptyList()
@@ -70,37 +74,38 @@ object ItemLoader {
     }
 
     /**
-     * External content, loaded at runtime from OUTSIDE the jar:
-     *  - `DANSK_CONTENT` env, or default `~/.dansk-app/content[.pack]`.
-     *  - a DIRECTORY of `*.json`  → loaded as-is (local dev convenience), or
-     *  - a `.pack` file (AES-256-GCM) → decrypted with `DANSK_KEY` env or `~/.dansk-app/key`.
-     * Returns null (→ samples) when absent or on any failure.
+     * All external content, MERGED, loaded at runtime from OUTSIDE the jar:
+     *  - `DANSK_CONTENT` env (a directory of *.json, or a single .pack),
+     *  - the conventional directory `~/.dansk-app/content`,
+     *  - EVERY `.pack` in `~/.dansk-app` — so adding a source = just drop another pack.
+     * `.pack` files are AES-256-GCM, decrypted with `DANSK_KEY` env or `~/.dansk-app/key`.
+     * A source that is missing or fails to decrypt/parse is skipped; the rest still load.
      */
-    private fun loadExternal(): List<Item>? {
+    private fun loadExternal(): List<Item> {
         val home = System.getProperty("user.home")
-        val candidates = buildList {
+        val dir = File(home, ".dansk-app")
+        val sources = buildList {
             System.getenv("DANSK_CONTENT")?.let { add(File(it)) }
-            add(File(home, ".dansk-app/content"))
-            add(File(home, ".dansk-app/content.pack"))
+            add(File(dir, "content"))
+            dir.listFiles { f -> f.extension == "pack" }?.sortedBy { it.name }?.let { addAll(it) }
         }
-        val src = candidates.firstOrNull { it.exists() } ?: return null
-        return runCatching {
-            val texts: List<String> = when {
-                src.isDirectory ->
-                    src.listFiles { f -> f.extension == "json" }?.sortedBy { it.name }?.map { it.readText() }
-                        ?: emptyList()
-                src.name.endsWith(".pack") -> {
-                    val pw = System.getenv("DANSK_KEY")
-                        ?: File(home, ".dansk-app/key").takeIf { it.exists() }?.readText()?.trim()
-                        ?: return null
-                    listOf(ContentPack.decrypt(src.readBytes(), pw.toCharArray()))
+        val key = (System.getenv("DANSK_KEY")
+            ?: File(dir, "key").takeIf { it.exists() }?.readText()?.trim())?.toCharArray()
+        val out = ArrayList<Item>()
+        val seen = HashSet<String>()
+        for (src in sources) {
+            if (!src.exists() || !seen.add(src.canonicalPath)) continue
+            runCatching {
+                when {
+                    src.isDirectory ->
+                        src.listFiles { f -> f.extension == "json" }?.sortedBy { it.name }
+                            ?.forEach { out += decodeItems(it.readText()) }
+                    src.name.endsWith(".pack") ->
+                        key?.let { out += decodeItems(ContentPack.decrypt(src.readBytes(), it)) }
+                    else -> out += decodeItems(src.readText())
                 }
-                else -> listOf(src.readText())
-            }
-            texts.flatMap { decodeItems(it) }.ifEmpty { null }
-        }.getOrElse {
-            System.err.println("[dansk] external content load failed: ${it.message} — using bundled samples")
-            null
+            }.onFailure { System.err.println("[dansk] skip ${src.name}: ${it.message}") }
         }
+        return out
     }
 }
