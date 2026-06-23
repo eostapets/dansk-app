@@ -1,0 +1,50 @@
+[
+  {
+    "id": "2.2-A",
+    "module": "2.2",
+    "opgave": 1,
+    "title": "Min morgen",
+    "text": "Jeg står op klokken syv hver morgen. Først går jeg ud i {1} og laver kaffe. Jeg spiser et stykke brød med ost og drikker et glas {2}. Min datter sover stadig, så jeg vækker {3}. Vi skal skynde os, {4} bussen kommer klokken otte. Jeg tager min {5} på, for det er koldt udenfor. Bagefter går vi {6} til skole.",
+    "blanks": [
+      {"n": 1, "answer": "køkkenet", "pos": "noun"},
+      {"n": 2, "answer": "mælk", "pos": "noun"},
+      {"n": 3, "answer": "hende", "pos": "pron"},
+      {"n": 4, "answer": "fordi", "pos": "conj"},
+      {"n": 5, "answer": "jakke", "pos": "noun"},
+      {"n": 6, "answer": "sammen", "pos": "adv"}
+    ],
+    "bank": ["badeværelset", "mælk", "ham", "fordi", "sko", "sammen", "køkkenet", "kaffe", "hende", "men", "jakke", "alene"],
+    "distractors": [
+      {"word": "badeværelset", "pos": "noun", "confuses": 1, "trap": "neighbor"},
+      {"word": "kaffe", "pos": "noun", "confuses": 2, "trap": "neighbor"},
+      {"word": "ham", "pos": "pron", "confuses": 3, "trap": "function"},
+      {"word": "men", "pos": "conj", "confuses": 4, "trap": "function"},
+      {"word": "sko", "pos": "noun", "confuses": 5, "trap": "neighbor"},
+      {"word": "alene", "pos": "adv", "confuses": 6, "trap": "antonym"}
+    ]
+  },
+  {
+    "id": "2.2-B",
+    "module": "2.2",
+    "opgave": 1,
+    "title": "Min kat",
+    "text": "Jeg har en {1}, der hedder Sofus. Han er sort og hvid og to år gammel. Hver morgen vil han have {2}, så han vækker mig tidligt. Jeg giver ham mad, og {3} leger han i haven. Om aftenen sover Sofus på min {4}. Jeg er rigtig {5} for ham. Han er den bedste {6} i verden.",
+    "blanks": [
+      {"n": 1, "answer": "kat", "pos": "noun"},
+      {"n": 2, "answer": "mad", "pos": "noun"},
+      {"n": 3, "answer": "bagefter", "pos": "adv"},
+      {"n": 4, "answer": "seng", "pos": "noun"},
+      {"n": 5, "answer": "glad", "pos": "adj"},
+      {"n": 6, "answer": "ven", "pos": "noun"}
+    ],
+    "bank": ["hund", "vand", "altid", "sofa", "ked", "nabo", "kat", "mad", "bagefter", "seng", "glad", "ven"],
+    "distractors": [
+      {"word": "hund", "pos": "noun", "confuses": 1, "trap": "neighbor"},
+      {"word": "vand", "pos": "noun", "confuses": 2, "trap": "neighbor"},
+      {"word": "altid", "pos": "adv", "confuses": 3, "trap": "function"},
+      {"word": "sofa", "pos": "noun", "confuses": 4, "trap": "neighbor"},
+      {"word": "ked", "pos": "adj", "confuses": 5, "trap": "antonym"},
+      {"word": "nabo", "pos": "noun", "confuses": 6, "trap": "neighbor"}
+    ]
+  }
+]

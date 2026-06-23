@@ -1,0 +1,50 @@
+[
+  {
+    "id": "2.3-A",
+    "module": "2.3",
+    "opgave": 1,
+    "title": "En tur i Netto",
+    "text": "I går tog jeg i Netto for at handle ind. Jeg skulle {1} mælk, brød og frugt. Da jeg kom ind i butikken, tog jeg en {2} og gik rundt. Der var tilbud på æbler, {3} jeg købte en hel pose. Ved kassen var der mange mennesker, og jeg måtte {4} i kø. Jeg betalte med mit {5}, fordi jeg ikke havde kontanter. Bagefter cyklede jeg {6} med to tunge poser.",
+    "blanks": [
+      {"n": 1, "answer": "købe", "pos": "verb"},
+      {"n": 2, "answer": "kurv", "pos": "noun"},
+      {"n": 3, "answer": "så", "pos": "conj"},
+      {"n": 4, "answer": "vente", "pos": "verb"},
+      {"n": 5, "answer": "kort", "pos": "noun"},
+      {"n": 6, "answer": "hjem", "pos": "adv"}
+    ],
+    "bank": ["sælge", "pose", "men", "gå", "penge", "ud", "købe", "kurv", "så", "vente", "kort", "hjem"],
+    "distractors": [
+      {"word": "sælge", "pos": "verb", "confuses": 1, "trap": "antonym"},
+      {"word": "pose", "pos": "noun", "confuses": 2, "trap": "neighbor"},
+      {"word": "men", "pos": "conj", "confuses": 3, "trap": "function"},
+      {"word": "gå", "pos": "verb", "confuses": 4, "trap": "neighbor"},
+      {"word": "penge", "pos": "noun", "confuses": 5, "trap": "neighbor"},
+      {"word": "ud", "pos": "adv", "confuses": 6, "trap": "antonym"}
+    ]
+  },
+  {
+    "id": "2.3-B",
+    "module": "2.3",
+    "opgave": 1,
+    "title": "På biblioteket",
+    "text": "Hver lørdag går jeg på {1} for at låne bøger. Jeg kan godt lide at læse, {2} jeg har ikke råd til at købe nye bøger. På biblioteket er der altid {3}, så jeg kan sidde og læse i fred. I dag fandt jeg en spændende {4} om Danmarks historie. Jeg viste mit lånerkort og {5} bogen med hjem. Nu glæder jeg mig til at {6} den i weekenden.",
+    "blanks": [
+      {"n": 1, "answer": "biblioteket", "pos": "noun"},
+      {"n": 2, "answer": "men", "pos": "conj"},
+      {"n": 3, "answer": "ro", "pos": "noun"},
+      {"n": 4, "answer": "bog", "pos": "noun"},
+      {"n": 5, "answer": "tog", "pos": "verb"},
+      {"n": 6, "answer": "læse", "pos": "verb"}
+    ],
+    "bank": ["skolen", "og", "larm", "film", "købte", "skrive", "biblioteket", "men", "ro", "bog", "tog", "læse"],
+    "distractors": [
+      {"word": "skolen", "pos": "noun", "confuses": 1, "trap": "neighbor"},
+      {"word": "og", "pos": "conj", "confuses": 2, "trap": "function"},
+      {"word": "larm", "pos": "noun", "confuses": 3, "trap": "antonym"},
+      {"word": "film", "pos": "noun", "confuses": 4, "trap": "neighbor"},
+      {"word": "købte", "pos": "verb", "confuses": 5, "trap": "neighbor"},
+      {"word": "skrive", "pos": "verb", "confuses": 6, "trap": "neighbor"}
+    ]
+  }
+]

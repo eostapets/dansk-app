@@ -1,0 +1,50 @@
+[
+  {
+    "id": "2.4-A",
+    "module": "2.4",
+    "opgave": 1,
+    "title": "Anna søger arbejde",
+    "text": "Anna er flyttet til Danmark for to år siden. Hun taler nu godt dansk, {1} hun søger arbejde. Hun har sendt mange ansøgninger, men hun har {2} fået et job endnu. I dag har hun en samtale hos et firma. Hun er lidt nervøs, {3} hun glæder sig også. Firmaet leder efter en person, der er {4} og kan arbejde i et team. Anna har erfaring fra sit hjemland, og hun er {5} god til at tale med mennesker. Efter samtalen tænker hun, at det gik godt, og {6} får hun jobbet.",
+    "blanks": [
+      {"n": 1, "answer": "så", "pos": "conj"},
+      {"n": 2, "answer": "ikke", "pos": "adv"},
+      {"n": 3, "answer": "men", "pos": "conj"},
+      {"n": 4, "answer": "venlig", "pos": "adj"},
+      {"n": 5, "answer": "også", "pos": "adv"},
+      {"n": 6, "answer": "måske", "pos": "adv"}
+    ],
+    "bank": ["og", "aldrig", "fordi", "dygtig", "meget", "sikkert", "så", "ikke", "men", "venlig", "også", "måske"],
+    "distractors": [
+      {"word": "og", "pos": "conj", "confuses": 1, "trap": "function"},
+      {"word": "aldrig", "pos": "adv", "confuses": 2, "trap": "function"},
+      {"word": "fordi", "pos": "conj", "confuses": 3, "trap": "function"},
+      {"word": "dygtig", "pos": "adj", "confuses": 4, "trap": "neighbor"},
+      {"word": "meget", "pos": "adv", "confuses": 5, "trap": "function"},
+      {"word": "sikkert", "pos": "adv", "confuses": 6, "trap": "function"}
+    ]
+  },
+  {
+    "id": "2.4-B",
+    "module": "2.4",
+    "opgave": 1,
+    "title": "Naboen",
+    "text": "Min nabo Erik er pensionist. Han er alene, {1} han kommer tit over til os. Min kone laver god mad, og Erik spiser {2} med os om søndagen. Han fortæller mange historier fra dengang, han var ung. {3} han nogle gange gentager sig selv, lytter vi gerne. En dag var han syg, {4} købte vi ind til ham. Han blev meget {5} for vores hjælp. Naboer skal {6} hjælpe hinanden, synes vi.",
+    "blanks": [
+      {"n": 1, "answer": "så", "pos": "conj"},
+      {"n": 2, "answer": "også", "pos": "adv"},
+      {"n": 3, "answer": "selvom", "pos": "conj"},
+      {"n": 4, "answer": "derfor", "pos": "adv"},
+      {"n": 5, "answer": "glad", "pos": "adj"},
+      {"n": 6, "answer": "altid", "pos": "adv"}
+    ],
+    "bank": ["men", "kun", "fordi", "nemlig", "sur", "aldrig", "så", "også", "selvom", "derfor", "glad", "altid"],
+    "distractors": [
+      {"word": "men", "pos": "conj", "confuses": 1, "trap": "function"},
+      {"word": "kun", "pos": "adv", "confuses": 2, "trap": "function"},
+      {"word": "fordi", "pos": "conj", "confuses": 3, "trap": "function"},
+      {"word": "nemlig", "pos": "adv", "confuses": 4, "trap": "function"},
+      {"word": "sur", "pos": "adj", "confuses": 5, "trap": "antonym"},
+      {"word": "aldrig", "pos": "adv", "confuses": 6, "trap": "antonym"}
+    ]
+  }
+]

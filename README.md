@@ -1,0 +1,67 @@
+# Dansk · Opgave 1 — banked-cloze trainer
+
+A small trainer for **Prøve i Dansk 2 (DU2), Opgave 1** — "подстановка слов" (banked cloze):
+pick a bank word to fill each blank, tap a blank to clear/re-select, **"Подсказка: части речи"**
+shows the part-of-speech hint (scaffolded mode), **"Проверить"** scores X/6 and explains the
+wrong ones (the L2 "why" — same-POS traps like `og`/`men`, `også`/`meget`).
+
+Module selector → per-variant runner → cloze screen. Levels map to the family:
+**2.2** (basic everyday vocab), **2.3**, **2.4** (function-word traps), **2.5**.
+
+Tech: Kotlin + Compose for Desktop (JVM, **not** native). The same Compose UI later targets
+Android. Built as a cross-OS uber-jar (skiko natives for win/mac/linux bundled) so ONE file
+runs on all three laptops.
+
+## Run (Mac / Windows / Linux)
+
+Needs a Java 17+ runtime (JRE/JDK). Check with `java -version`; if missing, install Temurin 17+
+(https://adoptium.net).
+
+```
+java -jar dansk-app.jar
+```
+
+Same jar on Mac, Windows, and Linux. Out of the box it runs on the **bundled sample items**.
+
+## Content: public samples vs. private exam pack
+
+The official Prøve i Dansk materials are **copyrighted**, so they are **not** in this repo.
+
+- **Bundled (public, in the jar):** clean-room **sample** items written for this project
+  (`src/main/resources/items_2_*.json`). Enough to run and demo the whole app; infringe nothing.
+- **Real exam items (private):** kept out of the repo under `content-private/` (gitignored) and
+  shipped only as an **encrypted pack**, with the password shared privately (family).
+
+At startup the app looks for external content and, if found, it **supersedes** the samples:
+
+| `DANSK_CONTENT` (or `~/.dansk-app/content[.pack]`) | how it loads |
+|---|---|
+| a **directory** of `*.json` | loaded as-is (local dev convenience) |
+| a **`.pack`** file | AES-256-GCM, password from `DANSK_KEY` env or `~/.dansk-app/key` |
+
+Build a pack from the private items:
+
+```
+java -cp build/libs/dansk-app.jar PackBuilderKt content-private/items ~/.dansk-app/content.pack
+# password via arg 3 or the DANSK_KEY env var
+```
+
+Crypto: PBKDF2-HMAC-SHA256 (210k iters) → AES-256-GCM, JVM stdlib only (see `ContentPack.kt`).
+
+## Rebuild (no host toolchain — builds in a container)
+
+```
+./build-in-container.sh
+# -> build/libs/dansk-app.jar
+```
+
+## Item schema (`Model.kt`)
+
+`text` with `{1}..{N}` blanks · `blanks[{n,answer,pos}]` · `bank[]` (answers + distractors) ·
+`distractors[{word,pos,confuses,trap}]` where `trap ∈ {function, neighbor, antonym, minimal-pair}`
+drives the post-check explanation.
+
+## Status / next
+- ✅ data-driven (per-module JSON), module selector + variant nav, POS-hint scaffold, scored check
+  with per-blank explanation, public/private content split + encrypted pack.
+- Next: persistence (progress per item), the examiner-rubric layer (retteark/testerark), Android packaging.

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "2.5-A",
+    "module": "2.5",
+    "opgave": 1,
+    "title": "Et nyt sprog",
+    "text": "At lære et nyt sprog tager tid og {1}. Da jeg startede på dansk, forstod jeg næsten {2}. Lærerne talte hurtigt, og alle ordene lød ens. Men lidt efter lidt blev det {3}. Jeg begyndte at se danske film med undertekster, {4} hjalp mig meget. Nu kan jeg forstå det meste, {5} jeg laver stadig fejl, når jeg taler. Det vigtigste er, at man ikke giver {6}, men bliver ved med at øve sig.",
+    "blanks": [
+      {"n": 1, "answer": "tålmodighed", "pos": "noun"},
+      {"n": 2, "answer": "intet", "pos": "pron"},
+      {"n": 3, "answer": "nemmere", "pos": "adj"},
+      {"n": 4, "answer": "hvilket", "pos": "pron"},
+      {"n": 5, "answer": "men", "pos": "conj"},
+      {"n": 6, "answer": "op", "pos": "adv"}
+    ],
+    "bank": ["penge", "alt", "sværere", "og", "fordi", "efter", "tålmodighed", "intet", "nemmere", "hvilket", "men", "op"],
+    "distractors": [
+      {"word": "penge", "pos": "noun", "confuses": 1, "trap": "function"},
+      {"word": "alt", "pos": "pron", "confuses": 2, "trap": "antonym"},
+      {"word": "sværere", "pos": "adj", "confuses": 3, "trap": "antonym"},
+      {"word": "og", "pos": "conj", "confuses": 4, "trap": "function"},
+      {"word": "fordi", "pos": "conj", "confuses": 5, "trap": "function"},
+      {"word": "efter", "pos": "adv", "confuses": 6, "trap": "neighbor"}
+    ]
+  },
+  {
+    "id": "2.5-B",
+    "module": "2.5",
+    "opgave": 1,
+    "title": "Min første tid i Odense",
+    "text": "{1} jeg flyttede til Odense, kendte jeg ikke en eneste person i byen. De første uger var svære, {2} jeg savnede mine gamle venner. En dag i kantinen satte en pige sig ved siden af mig. Hun smilede og spurgte: «{3} bor du henne?» Jeg svarede, at jeg bor i et lille værelse nær skolen. Bagefter ville hun vide, {4} jeg kunne lide byen. Vi fik en god snak, og nu ses vi {5}. Jeg er rigtig {6} for, at hun talte til mig den dag.",
+    "blanks": [
+      {"n": 1, "answer": "da", "pos": "conj"},
+      {"n": 2, "answer": "for", "pos": "conj"},
+      {"n": 3, "answer": "hvor", "pos": "pron"},
+      {"n": 4, "answer": "om", "pos": "conj"},
+      {"n": 5, "answer": "tit", "pos": "adv"},
+      {"n": 6, "answer": "glad", "pos": "adj"}
+    ],
+    "bank": ["hvor", "når", "hvad", "hvilket", "men", "sjældent", "ked", "da", "for", "om", "tit", "glad"],
+    "distractors": [
+      {"word": "når", "pos": "conj", "confuses": 1, "trap": "function"},
+      {"word": "hvad", "pos": "pron", "confuses": 3, "trap": "function"},
+      {"word": "hvilket", "pos": "pron", "confuses": 3, "trap": "function"},
+      {"word": "men", "pos": "conj", "confuses": 2, "trap": "function"},
+      {"word": "sjældent", "pos": "adv", "confuses": 5, "trap": "antonym"},
+      {"word": "ked", "pos": "adj", "confuses": 6, "trap": "antonym"}
+    ],
+    "note": "Ловушка «жадности»: hvor в банке ОДНО. Поставишь hvor в (1) вместо da — и на прямой вопрос (3) «Hvor bor du?» отвечать уже нечем, останутся hvad/hvilket, и это вторая ошибка из одного неверного хода. Правило: на формальной части не умничай — в (1) нужно da («когда», однократное прошлое), а hv-слова береги для прямых вопросов дальше по тексту."
+  }
+]
