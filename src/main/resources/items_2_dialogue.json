@@ -1,0 +1,18 @@
+[
+  {
+    "id": "2.5-D",
+    "track": "DU2",
+    "module": "2.5",
+    "part": "reading",
+    "type": "dialogue",
+    "opgave": 2,
+    "title": "Sæt samtalen i rækkefølge",
+    "steps": [
+      "Hej, kan jeg hjælpe dig?",
+      "Ja tak, jeg leder efter en gave til min mor.",
+      "Hvad kan hun godt lide?",
+      "Hun elsker te og bøger.",
+      "Så har jeg lige det rigtige til dig."
+    ]
+  }
+]

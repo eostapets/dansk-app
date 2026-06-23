@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1.4-A",
+    "track": "DU1",
+    "module": "1.4",
+    "part": "reading",
+    "type": "cloze",
+    "opgave": 1,
+    "title": "Sara",
+    "text": "Jeg hedder Sara. Jeg {1} fra Syrien. Jeg {2} i Aarhus med min familie. Jeg {3} tre børn. Om morgenen {4} jeg i skole for at lære dansk. Jeg kan godt {5} Danmark.",
+    "blanks": [
+      {"n": 1, "answer": "kommer", "pos": "verb"},
+      {"n": 2, "answer": "bor", "pos": "verb"},
+      {"n": 3, "answer": "har", "pos": "verb"},
+      {"n": 4, "answer": "går", "pos": "verb"},
+      {"n": 5, "answer": "lide", "pos": "verb"}
+    ],
+    "bank": ["er", "spiser", "tager", "hedder", "kommer", "bor", "har", "går", "lide"],
+    "distractors": [
+      {"word": "er", "pos": "verb", "confuses": 1, "trap": "function"},
+      {"word": "spiser", "pos": "verb", "confuses": 2, "trap": "neighbor"},
+      {"word": "tager", "pos": "verb", "confuses": 4, "trap": "neighbor"},
+      {"word": "hedder", "pos": "verb", "confuses": 3, "trap": "neighbor"}
+    ]
+  }
+]

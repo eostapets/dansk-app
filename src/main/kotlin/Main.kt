@@ -43,15 +43,15 @@ import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 
-private val colors = darkColorScheme(
+internal val colors = darkColorScheme(
     primary = Color(0xFF7FB2FF),
     background = Color(0xFF12151C),
     surface = Color(0xFF1A1F2A),
 )
-private val ok = Color(0xFF4CAF7D)
-private val bad = Color(0xFFE0625E)
-private val muted = Color(0xFF9AA4B2)
-private val ink = Color(0xFFE6E9EF)
+internal val ok = Color(0xFF4CAF7D)
+internal val bad = Color(0xFFE0625E)
+internal val muted = Color(0xFF9AA4B2)
+internal val ink = Color(0xFFE6E9EF)
 
 private val POS_RU = mapOf(
     "verb" to "глагол", "noun" to "сущ.", "adj" to "прил.", "adv" to "нареч.",
@@ -80,22 +80,67 @@ fun main() {
 
 @Composable
 fun AppRoot(items: List<Item>) {
+    var track by remember { mutableStateOf<String?>(null) }
     var module by remember { mutableStateOf<String?>(null) }
-    val current = module
-    if (current == null) {
-        ModuleSelector(items) { module = it }
-    } else {
-        ModuleRunner(current, items.filter { it.module == current }, onBack = { module = null })
+    val t = track
+    when {
+        t == null -> TrackSelector(items) { track = it; module = null }
+        module == null -> ModuleSelector(t, items.filter { it.track == t }, onBack = { track = null }) { module = it }
+        else -> ModuleRunner(module!!, items.filter { it.track == t && it.module == module }, onBack = { module = null })
+    }
+}
+
+private data class TrackInfo(val code: String, val desc: String)
+
+private val TRACKS = listOf(
+    TrackInfo("DU1", "Лёгкое чтение/письмо — базовый словарь"),
+    TrackInfo("DU2", "Бытовые тексты, ловушки функциональных слов"),
+    TrackInfo("DU3", "Сложные тексты, аргументация — цель PD3"),
+)
+
+@Composable
+private fun TrackSelector(items: List<Item>, onPick: (String) -> Unit) {
+    Column(Modifier.fillMaxSize().padding(32.dp)) {
+        Text("Датский · тренажёр", color = colors.primary, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(6.dp))
+        Text("Выбери программу (Danskuddannelse):", color = muted, fontSize = 15.sp)
+        Spacer(Modifier.height(24.dp))
+        TRACKS.forEach { tr ->
+            val count = items.count { it.track == tr.code }
+            Button(
+                onClick = { onPick(tr.code) },
+                enabled = count > 0,
+                modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(tr.code, fontSize = 18.sp, fontWeight = FontWeight.Medium)
+                    Text(tr.desc, fontSize = 12.sp, color = Color(0xFF20304A))
+                }
+                Text(
+                    if (count > 0) "$count заданий" else "контент позже",
+                    fontSize = 13.sp, color = Color(0xFF20304A),
+                )
+            }
+        }
+        Spacer(Modifier.height(20.dp))
+        Text(
+            "Контент подвязывается по уровню → части (чтение/письмо/устн.) → типу задания.",
+            color = muted, fontSize = 12.sp,
+        )
     }
 }
 
 @Composable
-private fun ModuleSelector(items: List<Item>, onPick: (String) -> Unit) {
+private fun ModuleSelector(track: String, items: List<Item>, onBack: () -> Unit, onPick: (String) -> Unit) {
     val modules = items.groupBy { it.module }.toSortedMap()
     Column(Modifier.fillMaxSize().padding(32.dp)) {
-        Text("Датский · тренажёр Opgave 1", color = colors.primary, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = onBack) { Text("← Программы") }
+            Spacer(Modifier.width(8.dp))
+            Text("$track · тренажёр", color = colors.primary, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        }
         Spacer(Modifier.height(6.dp))
-        Text("Выбери уровень (модуль DU2):", color = muted, fontSize = 15.sp)
+        Text("Выбери модуль / часть:", color = muted, fontSize = 15.sp)
         Spacer(Modifier.height(24.dp))
         if (modules.isEmpty()) {
             Text("Нет загруженных заданий.", color = bad, fontSize = 16.sp)
@@ -128,7 +173,7 @@ private fun ModuleRunner(module: String, items: List<Item>, onBack: () -> Unit) 
             Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TextButton(onClick = onBack) { Text("← Уровни") }
+            TextButton(onClick = onBack) { Text("← Модули") }
             Spacer(Modifier.width(8.dp))
             Text(
                 "Модуль $module · вариант ${item.variant} · ${idx + 1}/${items.size}",
@@ -139,7 +184,33 @@ private fun ModuleRunner(module: String, items: List<Item>, onBack: () -> Unit) 
             TextButton(onClick = { if (idx < items.size - 1) idx++ }, enabled = idx < items.size - 1) { Text("→") }
         }
         Divider(color = Color(0xFF2A3140))
-        Box(Modifier.weight(1f)) { ClozeScreen(item) }
+        Box(Modifier.weight(1f)) {
+            when (item.type) {
+                "cloze" -> ClozeScreen(item)
+                "match" -> MatchScreen(item)
+                "strike" -> StrikeScreen(item)
+                "dialogue" -> DialogueScreen(item)
+                else -> UnsupportedTask(item)
+            }
+        }
+    }
+}
+
+@Composable
+private fun UnsupportedTask(item: Item) {
+    Column(Modifier.fillMaxSize().padding(28.dp)) {
+        if (item.title.isNotBlank())
+            Text(item.title, color = colors.primary, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(12.dp))
+        Text(
+            "Тип задания «${item.type}» — часть «${item.part}», opgave ${item.opgave}.",
+            color = ink, fontSize = 15.sp,
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            "Контент уже подвязан к уровню — рендерер для этого типа добавим следующим.",
+            color = muted, fontSize = 13.sp,
+        )
     }
 }
 

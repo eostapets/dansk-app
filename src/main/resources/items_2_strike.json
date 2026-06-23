@@ -1,0 +1,18 @@
+[
+  {
+    "id": "2.2-S",
+    "track": "DU2",
+    "module": "2.2",
+    "part": "reading",
+    "type": "strike",
+    "opgave": 2,
+    "title": "Find ordet, der ikke passer",
+    "rows": [
+      {"words": ["æble", "banan", "pære", "gulerod"], "strike": "gulerod"},
+      {"words": ["hund", "kat", "hest", "bil"], "strike": "bil"},
+      {"words": ["rød", "blå", "grøn", "stol"], "strike": "stol"},
+      {"words": ["mandag", "tirsdag", "mælk", "fredag"], "strike": "mælk"},
+      {"words": ["løber", "svømmer", "cykler", "bord"], "strike": "bord"}
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "2.3-M",
+    "track": "DU2",
+    "module": "2.3",
+    "part": "reading",
+    "type": "match",
+    "opgave": 2,
+    "title": "Find den rigtige annonce",
+    "options": [
+      {"key": "A", "text": "Fitnesscenter — åbent døgnet rundt."},
+      {"key": "B", "text": "Sprogcafé hver onsdag kl. 19."},
+      {"key": "C", "text": "Pæn cykel sælges, kun 500 kr."},
+      {"key": "D", "text": "Hundelufter søges om eftermiddagen."}
+    ],
+    "prompts": [
+      {"n": 1, "text": "Maria arbejder om dagen og vil træne sent om natten.", "answer": "A"},
+      {"n": 2, "text": "Tom vil øve dansk og møde nye mennesker.", "answer": "B"},
+      {"n": 3, "text": "Lena har lige fået job og mangler en billig cykel.", "answer": "C"},
+      {"n": 4, "text": "Peter har en hund, men er på arbejde hele dagen.", "answer": "D"}
+    ]
+  }
+]
