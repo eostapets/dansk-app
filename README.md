@@ -1,82 +1,82 @@
-# Dansk · Opgave 1 — banked-cloze trainer
+# Dansk — a family Danish trainer
 
-A small trainer for **Prøve i Dansk 2 (DU2), Opgave 1** — "подстановка слов" (banked cloze):
-pick a bank word to fill each blank, tap a blank to clear/re-select, **"Подсказка: части речи"**
-shows the part-of-speech hint (scaffolded mode), **"Проверить"** scores X/6 and explains the
-wrong ones (the L2 "why" — same-POS traps like `og`/`men`, `også`/`meget`).
+A small, offline Danish-learning app built around the real Danish exam system
+(Prøve i Dansk / Danskuddannelse, **DU1–DU3**). Its point of difference is a **per-user pivot
+language** — glosses in **Russian / Ukrainian / English** — so a learner who doesn't speak English
+isn't locked out the way mainstream apps are (most only teach Danish *through* English).
 
-Module selector → per-variant runner → cloze screen. Levels map to the family:
-**2.2** (basic everyday vocab), **2.3**, **2.4** (function-word traps), **2.5**.
+Kotlin Multiplatform + Compose (Desktop today, Android next). Offline-first; all content is plain
+data the app loads at runtime.
 
-Tech: Kotlin + Compose for Desktop (JVM, **not** native). The same Compose UI later targets
-Android. Built as a cross-OS uber-jar (skiko natives for win/mac/linux bundled) so ONE file
-runs on all three laptops.
+## What's inside
+
+- **Exercises by level** (DU1/DU2/DU3 → module → variant): banked cloze (*ordvalg*), match
+  (annonce ↔ tekst), strike-the-odd-one, dialogue ordering. A part-of-speech scaffold plus a scored
+  check with a per-blank *why* (the same-POS traps the exam leans on — `og`/`men`, `også`/`meget`).
+- **Word cards** from a text corpus: flashcards (Danish → RU/EN, gender, an example sentence),
+  filter by part of speech, tap to flip, shuffle, mark "known". For keeping vocabulary fresh.
 
 ## Run (Mac / Windows / Linux)
 
-Needs a Java 17+ runtime (JRE/JDK). Check with `java -version`; if missing, install Temurin 17+
-(https://adoptium.net).
+Needs a Java 17+ runtime (`java -version`; install Temurin 17+ from https://adoptium.net if missing).
 
 ```
-java -jar dansk-app.jar
+java -jar Dansk-<os>-<arch>-1.0.0.jar
 ```
 
-Same jar on Mac, Windows, and Linux. Out of the box it runs on the **bundled sample items**.
+One self-contained uber-jar (skiko natives bundled) runs on all three. Out of the box it runs on the
+bundled **sample** content; add your own content as below.
 
-## Content: public samples vs. private exam pack
+## Content
 
-The official Prøve i Dansk materials are **copyrighted**, so they are **not** in this repo.
+The app ships with a small set of **clean-room sample** exercises written for this project
+(`src/commonMain/resources/items_2_*.json`) — enough to run and demo everything, infringing nothing.
 
-- **Bundled (public, in the jar):** clean-room **sample** items written for this project
-  (`src/main/resources/items_2_*.json`). Enough to run and demo the whole app; infringe nothing.
-- **Real exam items (private):** kept out of the repo under `content-private/` (gitignored) and
-  shipped only as an **encrypted pack**, with the password shared privately (family).
+Additional learning content is **assembled from openly-licensed and public-domain sources** — for
+example public-domain / Creative-Commons Danish books. The app is **non-commercial and personal**, and
+anything we distribute ships **with attribution and a link back to the original source**, in
+compliance with that source's licence (e.g. Creative Commons BY-NC-SA). We don't redistribute material
+we don't have the right to.
 
-At startup the bundled samples are the **base**, and external content is **merged on top** —
-it extends the set and overrides same-`id` items. **Drop another `.pack` to grow the base; no
-rebuild of existing packs.** Sources loaded (all that exist):
+Content is just data loaded at runtime — no rebuild needed. The app merges, in order:
 
-| source | how it loads |
-|---|---|
-| `DANSK_CONTENT` env | a **directory** of `*.json`, or a single **`.pack`** |
-| `~/.dansk-app/content/` | conventional directory of `*.json` |
-| **every** `~/.dansk-app/*.pack` | AES-256-GCM, key from `DANSK_KEY` env or `~/.dansk-app/key` |
+1. the bundled sample items (in the jar),
+2. `$DANSK_CONTENT` — a directory of `*.json`,
+3. `~/.dansk-app/content/` — a directory of `*.json`: exercises in `items*.json`, vocabulary in `words*.json`.
 
-Precedence: bundled → env → `content/` → packs (alphabetical); later wins on `id` collision. A
-source that is missing or fails to decrypt is skipped — the rest still load.
+Later sources win on `id` collision; a missing source is simply skipped. To add content, drop JSON files
+into `~/.dansk-app/content/`. (An optional helper for serving content bundles over HTTP lives under
+`bundle-host/`.)
 
-Build a pack from the private items:
+## Data model (`Model.kt`)
+
+- **`Item`** (exercise): `text` with `{1}..{N}` blanks · `blanks[{n,answer,pos}]` · `bank[]` (answers +
+  distractors) · `distractors[{word,pos,confuses,trap}]`, where `trap ∈ {function, neighbor, antonym,
+  minimal-pair}` drives the post-check explanation.
+- **`WordCard`** (vocabulary): `da` (lemma) · `pos` · `gender` (en/et) · `ru`/`en` glosses · `example` ·
+  `source` · `freq`.
+
+## Build & preview (no host toolchain — runs in a container)
 
 ```
-java -cp build/libs/dansk-app.jar PackBuilderKt content-private/items ~/.dansk-app/content.pack
-# password via arg 3 or the DANSK_KEY env var
+./build-in-container.sh    # -> build/compose/jars/Dansk-<os>-<arch>-1.0.0.jar
+./screenshot.sh            # -> build/shots/*.png  (headless Skia render — no window/display needed)
 ```
 
-Crypto: PBKDF2-HMAC-SHA256 (210k iters) → AES-256-GCM, JVM stdlib only (see `ContentPack.kt`).
-
-## Rebuild (no host toolchain — builds in a container)
-
-```
-./build-in-container.sh
-# -> build/libs/dansk-app.jar
-```
-
-## Item schema (`Model.kt`)
-
-`text` with `{1}..{N}` blanks · `blanks[{n,answer,pos}]` · `bank[]` (answers + distractors) ·
-`distractors[{word,pos,confuses,trap}]` where `trap ∈ {function, neighbor, antonym, minimal-pair}`
-drives the post-check explanation.
+The screenshot harness (`src/desktopMain/kotlin/Screenshot.kt`) renders screens to PNGs so a change can
+be eyeballed without launching the GUI.
 
 ## Status / next
-- ✅ data-driven (per-module JSON), module selector + variant nav, POS-hint scaffold, scored check
-  with per-blank explanation, public/private content split + encrypted pack.
-- Next: persistence (progress per item), the examiner-rubric layer (retteark/testerark), Android packaging.
 
-## License
+- ✅ Level axis DU1–DU3, four exercise renderers, POS-hint scaffold, scored check with per-blank
+  explanation, vocabulary flashcards, runtime content loading, headless screenshot harness.
+- Next: progress persistence + spaced repetition (per word), sentence audio on cards, Android packaging.
+
+## Licence
 
 - **Code** — MIT (see `LICENSE`).
-- **Sample learning content** (clean-room exercise items + example text) — CC BY 4.0 (see `LICENSE-CONTENT.txt`).
-- **Official Prøve i Dansk / Danskuddannelse exam materials** are third-party copyrighted, are NOT in this
-  repo, and load only from a separate password-protected pack — unaffected by the above.
+- **Sample learning content** (clean-room items + example text) — CC BY 4.0 (see `LICENSE-CONTENT.txt`).
+- **Corpus content** assembled from openly-licensed / public-domain sources is used non-commercially and
+  redistributed only with the required attribution and source links per each source's licence.
 
 © 2026 Eugene Ostapets

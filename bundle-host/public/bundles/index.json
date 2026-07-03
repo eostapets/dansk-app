@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "generated": "2026-06-25T07:58:06Z",
+  "bundles": [
+    {"name":"fish-set-a","file":"fish-set-a.json","sha256":"5ed7a83642e7dc4c9d458c84f3beb1c796284897bab39ec545157cc31ce3d7ed","size":614,"minAppVersion":"","items":2,"description":"Fish set A (visible)"},
+    {"name":"fish-set-b","file":"fish-set-b.json","sha256":"b97dd435ff5488f0896187bf87dd24f9b4d6da1635fd692bf4a72a21737f088c","size":288,"minAppVersion":"0.2.0","items":1,"description":"Fish set B (needs app 0.2.0)"}
+  ]
+}

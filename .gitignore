@@ -5,12 +5,12 @@ build/
 .render-shot.sh
 *.xwd
 
-# --- proprietary / copyrighted content: NEVER commit ---
-# Real Prøve i Dansk exam items live here (gitignored); distributed only as an encrypted .pack.
+# --- local / personal content: never committed ---
+# Personal, local-only content stays out of the repo: your own item sets, corpus decks, audio,
+# any source files we don't have redistribution rights for. Only openly-licensed / public-domain
+# content (with attribution) is ever shipped, and that goes through the normal content dir.
 content-private/
 *.pack
-# personal decryption key / password material
 *.key
 .dansk-app/
-# source exam PDFs (kept outside the repo in ~/Projects/Dansk) — guard anyway
 *.pdf

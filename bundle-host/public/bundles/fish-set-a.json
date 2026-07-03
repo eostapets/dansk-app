@@ -1,0 +1,10 @@
+[
+  {"id":"fish-a-1","track":"DU2","module":"2","part":"reading","type":"cloze","opgave":1,
+   "title":"Morgenmad","text":"Jeg {1} en kop kaffe og {2} et stykke brød.",
+   "blanks":[{"n":1,"answer":"drikker","pos":"verbum"},{"n":2,"answer":"spiser","pos":"verbum"}],
+   "bank":["drikker","spiser","løber","sover"]},
+  {"id":"fish-a-2","track":"DU2","module":"2","part":"reading","type":"cloze","opgave":1,
+   "title":"Vejret","text":"I dag er det {1} og lidt {2}.",
+   "blanks":[{"n":1,"answer":"koldt","pos":"adjektiv"},{"n":2,"answer":"vådt","pos":"adjektiv"}],
+   "bank":["koldt","vådt","varmt","tørt"]}
+]

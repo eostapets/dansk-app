@@ -1,10 +1,10 @@
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 
 plugins {
-    kotlin("jvm") version "1.9.24"
+    kotlin("multiplatform") version "1.9.24"
     kotlin("plugin.serialization") version "1.9.24"
     id("org.jetbrains.compose") version "1.6.11"
-    id("com.gradleup.shadow") version "8.3.0"
+    id("com.android.application") version "8.2.2"
 }
 
 repositories {
@@ -13,45 +13,61 @@ repositories {
     maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
 }
 
-// Bundle skiko natives for ALL desktop OSes so ONE uber-jar runs on Mac/Win/Linux.
-val skikoVersion = "0.8.4"
+kotlin {
+    androidTarget()
+    jvm("desktop")
 
-dependencies {
-    implementation(compose.desktop.currentOs)
-    implementation(compose.material3)
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
-    implementation("org.jetbrains.skiko:skiko-awt-runtime-windows-x64:$skikoVersion")
-    implementation("org.jetbrains.skiko:skiko-awt-runtime-macos-x64:$skikoVersion")
-    implementation("org.jetbrains.skiko:skiko-awt-runtime-macos-arm64:$skikoVersion")
-    implementation("org.jetbrains.skiko:skiko-awt-runtime-linux-x64:$skikoVersion")
+    sourceSets {
+        val commonMain by getting {
+            dependencies {
+                implementation(compose.runtime)
+                implementation(compose.foundation)
+                implementation(compose.material3)
+                implementation(compose.ui)
+                implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
+            }
+        }
+        // Intermediate source set for java.* code shared by both JVM targets
+        // (android + desktop): ContentPack, BundleSync, ItemLoader, ContentPaths.
+        val jvmShared by creating { dependsOn(commonMain) }
+        val androidMain by getting {
+            dependsOn(jvmShared)
+            dependencies { implementation("androidx.activity:activity-compose:1.8.2") }
+        }
+        val desktopMain by getting {
+            dependsOn(jvmShared)
+            dependencies { implementation(compose.desktop.currentOs) }
+        }
+    }
 }
 
-kotlin {
-    jvmToolchain(17)
+android {
+    namespace = "com.eostapets.dansk"
+    compileSdk = 34
+    defaultConfig {
+        applicationId = "com.eostapets.dansk"
+        minSdk = 26
+        targetSdk = 34
+        versionCode = 1
+        versionName = "0.1.0"
+    }
+    sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
+    // bundled sample items (classpath resources) -> packaged into the APK
+    sourceSets["main"].resources.srcDirs("src/commonMain/resources")
+    buildTypes { getByName("release") { isMinifyEnabled = false } }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
 }
 
 compose.desktop {
     application {
         mainClass = "MainKt"
-        // Native installers (each builds only on its own OS via jpackage; bundles a JRE
-        // so the user needs nothing installed). macOS .dmg = the daughter's build;
-        // Msi/Deb are for the cross-platform GitHub Actions later.
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "Dansk"
             packageVersion = "1.0.0"
-            description = "DU2 Danish reading trainer"
-            vendor = "Eugene Ostapets"
-            macOS {
-                bundleID = "com.eostapets.dansk"
-            }
         }
     }
-}
-
-// `gradle shadowJar` -> build/libs/dansk-app.jar  (run anywhere: `java -jar dansk-app.jar`)
-tasks.withType<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar> {
-    archiveFileName.set("dansk-app.jar")
-    manifest { attributes["Main-Class"] = "MainKt" }
-    mergeServiceFiles()
 }

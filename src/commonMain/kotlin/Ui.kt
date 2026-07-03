@@ -1,5 +1,3 @@
-import androidx.compose.foundation.LocalScrollbarStyle
-import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -39,9 +37,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Window
-import androidx.compose.ui.window.application
-import androidx.compose.ui.window.rememberWindowState
 
 internal val colors = darkColorScheme(
     primary = Color(0xFF7FB2FF),
@@ -61,30 +56,25 @@ private val POS_RU = mapOf(
 private fun posRu(pos: String) = POS_RU[pos] ?: pos
 private val blankRegex = Regex("""\{(\d+)\}""")
 
-fun main() {
-    val items = ItemLoader.load()
-    application {
-        Window(
-            onCloseRequest = ::exitApplication,
-            title = "Dansk · Opgave 1",
-            state = rememberWindowState(width = 960.dp, height = 680.dp),
-        ) {
-            MaterialTheme(colorScheme = colors) {
-                Surface(Modifier.fillMaxSize(), color = colors.background) {
-                    AppRoot(items)
-                }
-            }
+/** Themed root — both platforms (desktop Window, Android setContent) just call AppRoot(items). */
+@Composable
+fun AppRoot(items: List<Item>, words: List<WordCard> = emptyList()) {
+    MaterialTheme(colorScheme = colors) {
+        Surface(Modifier.fillMaxSize(), color = colors.background) {
+            AppNav(items, words)
         }
     }
 }
 
 @Composable
-fun AppRoot(items: List<Item>) {
+private fun AppNav(items: List<Item>, words: List<WordCard>) {
     var track by remember { mutableStateOf<String?>(null) }
     var module by remember { mutableStateOf<String?>(null) }
+    var showWords by remember { mutableStateOf(false) }
     val t = track
     when {
-        t == null -> TrackSelector(items) { track = it; module = null }
+        showWords -> WordsScreen(words, onBack = { showWords = false })
+        t == null -> TrackSelector(items, words.size, onWords = { showWords = true }) { track = it; module = null }
         module == null -> ModuleSelector(t, items.filter { it.track == t }, onBack = { track = null }) { module = it }
         else -> ModuleRunner(module!!, items.filter { it.track == t && it.module == module }, onBack = { module = null })
     }
@@ -99,7 +89,7 @@ private val TRACKS = listOf(
 )
 
 @Composable
-private fun TrackSelector(items: List<Item>, onPick: (String) -> Unit) {
+private fun TrackSelector(items: List<Item>, wordCount: Int, onWords: () -> Unit, onPick: (String) -> Unit) {
     Column(Modifier.fillMaxSize().padding(32.dp)) {
         Text("Датский · тренажёр", color = colors.primary, fontSize = 26.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(6.dp))
@@ -123,6 +113,21 @@ private fun TrackSelector(items: List<Item>, onPick: (String) -> Unit) {
             }
         }
         Spacer(Modifier.height(20.dp))
+        Button(
+            onClick = onWords,
+            enabled = wordCount > 0,
+            modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text("📇 Слова из подкастов", fontSize = 18.sp, fontWeight = FontWeight.Medium)
+                Text("Карточки: датское → RU/EN, по частям речи", fontSize = 12.sp, color = Color(0xFF20304A))
+            }
+            Text(
+                if (wordCount > 0) "$wordCount слов" else "контент позже",
+                fontSize = 13.sp, color = Color(0xFF20304A),
+            )
+        }
+        Spacer(Modifier.height(14.dp))
         Text(
             "Контент подвязывается по уровню → части (чтение/письмо/устн.) → типу задания.",
             color = muted, fontSize = 12.sp,
@@ -216,7 +221,7 @@ private fun UnsupportedTask(item: Item) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ClozeScreen(item: Item) {
+internal fun ClozeScreen(item: Item) {
     val n = item.blanks.size
     val filled = remember(item.id) { mutableStateListOf<String?>().apply { repeat(n) { add(null) } } }
     var active by remember(item.id) { mutableStateOf<Int?>(null) }
@@ -330,20 +335,6 @@ private fun ClozeScreen(item: Item) {
                     }
                     Spacer(Modifier.height(8.dp))
                 }
-            }
-            Box(
-                Modifier.align(Alignment.CenterEnd).fillMaxHeight()
-                    .width(14.dp).background(Color(0x26FFFFFF)),
-            ) {
-                VerticalScrollbar(
-                    adapter = androidx.compose.foundation.rememberScrollbarAdapter(scroll),
-                    modifier = Modifier.fillMaxHeight(),
-                    style = LocalScrollbarStyle.current.copy(
-                        thickness = 12.dp,
-                        unhoverColor = Color(0xAAFFFFFF),
-                        hoverColor = Color(0xE6FFFFFF),
-                    ),
-                )
             }
         }
 

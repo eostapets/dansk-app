@@ -17,8 +17,14 @@ fun main() {
     println("  ~/.dansk-app/*.pack:     ${if (packs.isEmpty()) "(none)" else packs.joinToString()}")
     println("  key available:           ${System.getenv("DANSK_KEY") != null || File(dir, "key").exists()}")
 
-    val items = ItemLoader.load()
-    println("loaded ${items.size} items (bundled samples ⊕ external, merged by id)")
+    val gated = ItemLoader.loadGated()
+    val items = gated.available
+    println("app version: ${AppInfo.version}")
+    if (gated.locked.isNotEmpty()) {
+        println("  LOCKED behind a newer app: ${gated.locked.size} item(s) need ${gated.lockedByVersion} " +
+                "(downloaded, hidden until the app updates)")
+    }
+    println("loaded ${items.size} items available (bundled samples ⊕ external, merged by id, version-gated)")
     println("  by track:  " + items.groupBy { it.track }.mapValues { it.value.size }.toSortedMap())
     println("  by type:   " + items.groupBy { it.type }.mapValues { it.value.size })
     println("  by module: " + items.groupBy { it.module }.mapValues { it.value.size }.toSortedMap())

@@ -1,0 +1,7 @@
+[
+  {"id":"fish-b-1","track":"DU2","module":"3","part":"reading","type":"cloze","opgave":1,
+   "title":"Fremtid (ny app)","minAppVersion":"0.2.0",
+   "text":"Næste år {1} vi til Spanien.",
+   "blanks":[{"n":1,"answer":"rejser","pos":"verbum"}],
+   "bank":["rejser","rejste","rejst"]}
+]
