@@ -68,7 +68,12 @@ compose.desktop {
             // Linux: both .deb and .rpm (Fedora); mac .dmg; windows .msi.
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Rpm)
             packageName = "Dansk"
+            // Honest pre-release 0.2.0 stays on Linux (.deb/.rpm accept 0.x) and everywhere humans
+            // look (git tag, in-app AppInfo.version, README). jpackage REFUSES major=0 for .dmg/.msi,
+            // so only those installers carry a forced 1.0.0 — a tool floor, not a maturity claim.
             packageVersion = "0.2.0"
+            macOS { packageVersion = "1.0.0" }
+            windows { packageVersion = "1.0.0" }
         }
     }
 }
