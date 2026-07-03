@@ -68,9 +68,13 @@ compose.desktop {
             // Linux: both .deb and .rpm (Fedora); mac .dmg; windows .msi.
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Rpm)
             packageName = "Dansk"
-            // Honest pre-release 0.2.0 stays on Linux (.deb/.rpm accept 0.x) and everywhere humans
-            // look (git tag, in-app AppInfo.version, README). jpackage REFUSES major=0 for .dmg/.msi,
-            // so only those installers carry a forced 1.0.0 — a tool floor, not a maturity claim.
+            // VERSIONING CONVENTION (jpackage refuses major=0 for .dmg/.msi):
+            //  - Linux (.deb/.rpm) + git tag + AppInfo.version + README = the HONEST track: 0.2.0, 0.3.0, …
+            //  - macOS (.dmg) / Windows (.msi) are pinned at 1.0.x — bump ONLY the last digit each
+            //    release (1.0.0 -> 1.0.1 -> 1.0.2 …) so installers still version-increment for updates.
+            //    This 1.0.x is a tool floor, NOT a maturity claim.
+            //  - Convergence: the first real all-platform production release goes to 1.1.0 EVERYWHERE
+            //    (deb/rpm/dmg/msi all 1.1.0), retiring the split.
             packageVersion = "0.2.0"
             macOS { packageVersion = "1.0.0" }
             windows { packageVersion = "1.0.0" }
