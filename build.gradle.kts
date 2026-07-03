@@ -65,7 +65,8 @@ compose.desktop {
     application {
         mainClass = "MainKt"
         nativeDistributions {
-            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
+            // Linux: both .deb and .rpm (Fedora); mac .dmg; windows .msi.
+            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Rpm)
             packageName = "Dansk"
             packageVersion = "1.0.0"
         }

@@ -1,0 +1,87 @@
+name: build
+
+# Cross-build the installers on native runners (jpackage can't cross-compile), because the
+# family runs three OSes: wife=Fedora (.rpm), daughter=macOS (.dmg), + Windows/Debian.
+# Triggers: push a version tag (v*) to cut a Release; or run manually.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # release job attaches the built installers
+
+jobs:
+  desktop:
+    name: desktop (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            name: dmg
+            paths: build/compose/binaries/main/dmg/*.dmg
+          - os: windows-latest
+            name: msi
+            paths: build/compose/binaries/main/msi/*.msi
+          - os: ubuntu-latest
+            name: linux
+            paths: |
+              build/compose/binaries/main/deb/*.deb
+              build/compose/binaries/main/rpm/*.rpm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install rpmbuild (Linux only, so jpackage can make the .rpm)
+        if: matrix.os == 'ubuntu-latest'
+        run: sudo apt-get update && sudo apt-get install -y rpm
+      - name: Build installers
+        run: ./gradlew packageDistributionForCurrentOS --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dansk-${{ matrix.name }}
+          path: ${{ matrix.paths }}
+          if-no-files-found: error
+
+  android:
+    name: android (apk)
+    runs-on: ubuntu-latest
+    continue-on-error: true   # Android target still unverified — never block the desktop release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - name: Build debug APK
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dansk-apk
+          path: "**/build/outputs/apk/**/*.apk"
+          if-no-files-found: warn
+
+  release:
+    name: release
+    needs: [desktop, android]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+      - name: Publish GitHub Release with installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files=$(find dist -type f \( -name '*.dmg' -o -name '*.msi' -o -name '*.deb' -o -name '*.rpm' -o -name '*.apk' \))
+          echo "Attaching:"; echo "$files"
+          gh release create "${{ github.ref_name }}" $files \
+            --repo "${{ github.repository }}" \
+            --title "${{ github.ref_name }}" \
+            --generate-notes
