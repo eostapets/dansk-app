@@ -16,7 +16,7 @@ import java.io.File
  * NO window/display/Xvfb needed. Handy for a quick "does it look right?" review without launching.
  *
  *   ./screenshot.sh                 (builds the jar if needed, then runs this)
- *   java -Dskiko.renderApi=SOFTWARE -cp build/compose/jars/Dansk-linux-x64-1.0.0.jar ScreenshotKt
+ *   java -Dskiko.renderApi=SOFTWARE -cp build/compose/jars/Dansk-linux-x64-0.2.0.jar ScreenshotKt
  *
  * Add a screen: call shot("name") { YourScreen(...) }. Private composables need `internal`.
  */

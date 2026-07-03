@@ -13,7 +13,7 @@
 object AppInfo {
     // Bumped in lockstep with the build's packageVersion / Android versionName. The single
     // source of truth the gate compares bundle items against.
-    const val version: String = "0.1.0"
+    const val version: String = "0.2.0"
 }
 
 object Semver {

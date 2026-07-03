@@ -21,7 +21,7 @@ data the app loads at runtime.
 Needs a Java 17+ runtime (`java -version`; install Temurin 17+ from https://adoptium.net if missing).
 
 ```
-java -jar Dansk-<os>-<arch>-1.0.0.jar
+java -jar Dansk-<os>-<arch>-0.2.0.jar
 ```
 
 One self-contained uber-jar (skiko natives bundled) runs on all three. Out of the box it runs on the
@@ -59,7 +59,7 @@ into `~/.dansk-app/content/`. (An optional helper for serving content bundles ov
 ## Build & preview (no host toolchain — runs in a container)
 
 ```
-./build-in-container.sh    # -> build/compose/jars/Dansk-<os>-<arch>-1.0.0.jar
+./build-in-container.sh    # -> build/compose/jars/Dansk-<os>-<arch>-0.2.0.jar
 ./screenshot.sh            # -> build/shots/*.png  (headless Skia render — no window/display needed)
 ```
 

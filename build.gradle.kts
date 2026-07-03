@@ -48,8 +48,8 @@ android {
         applicationId = "com.eostapets.dansk"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
     }
     sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
     // bundled sample items (classpath resources) -> packaged into the APK
@@ -68,7 +68,7 @@ compose.desktop {
             // Linux: both .deb and .rpm (Fedora); mac .dmg; windows .msi.
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Rpm)
             packageName = "Dansk"
-            packageVersion = "1.0.0"
+            packageVersion = "0.2.0"
         }
     }
 }
